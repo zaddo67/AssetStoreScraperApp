@@ -1,0 +1,101 @@
+﻿<Window x:Class="AssetStoreScraperApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        xmlns:local="clr-namespace:AssetStoreScraperApp"
+        mc:Ignorable="d"
+        Title="Asset Store Scraper" Height="800" Width="1200"
+        Loaded="Window_Loaded" Unloaded="Window_Unloaded">
+
+    <Window.Resources>
+        <Style x:Key="button2" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Style.Triggers>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="BorderThickness" Value="2"></Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200" />
+            <ColumnDefinition Width="100*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40" />
+            <RowDefinition Height="40" />
+            <RowDefinition Height="30" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="5" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Label Content="Asset Store Scraper" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18" FontWeight="Bold" Foreground="#FFA9A9A8" />
+
+        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal">
+
+            <Button Name="buttonScrape" Width="100" Margin="1" Content="Scrape Assets" Command="{Binding ScrapeCommand}">
+            </Button>
+
+            <Button Name="buttonClear" Width="100" Margin="1" Content="Clear" Command="{Binding ClearCommand}">
+            </Button>
+
+            <Button Name="buttonCopy" Width="100" Margin="1" Content="Export to CSV" Command="{Binding CopyCommand}">
+            </Button>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Grid.Column="0" Grid.Row="2" HorizontalAlignment="Stretch">
+            <Button Name="buttonBrowseBack" Style="{StaticResource button2}" Click="ButtonBack_Click" Content="&lt;" HorizontalAlignment="Left" Width="22" Height="22" VerticalAlignment="Top" Margin="3">
+            </Button>
+            <Button Name="buttonBrowseForward" Style="{StaticResource button2}" Click="ButtonForward_Click" Content="&gt;" HorizontalAlignment="Left" Width="22" Height="22" VerticalAlignment="Top" Margin="3">
+            </Button>
+            <Button Name="buttonGoToPage" Style="{StaticResource button2}" Click="ButtonRefresh_Click" Content="C" HorizontalAlignment="Left" Width="22" Height="22" VerticalAlignment="Top" Margin="3">
+            </Button>
+            <Button x:Name="ButtonGo" Click="ButtonGo_Click" Content="Go" Width="110" Height="22" />
+
+        </StackPanel>
+
+        <TextBox x:Name="addressBar" Margin="4,4,4,4.4" Grid.Row="2" Grid.Column="1" 
+                 Text="{Binding AddressBar, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" HorizontalAlignment="Stretch" MinWidth="80" />
+
+        <wv2:WebView2 Name="webView" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" />
+        
+        <GridSplitter Grid.Column="0" Grid.Row="4" Grid.ColumnSpan="2" Height="5" HorizontalAlignment="Stretch" />
+
+        <DataGrid x:Name="dataGridAssets" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2"
+                        HorizontalAlignment="Stretch" 
+                        VerticalAlignment="Stretch" 
+                        AutoGenerateColumns="False"
+                        ItemsSource="{Binding Assets}"
+                        SelectionMode="Extended"
+                        SelectionUnit="FullRow" 
+                        CanUserAddRows="False" 
+                        ClipboardCopyMode="IncludeHeader"
+                        RowHeight="80"
+                        CanUserDeleteRows="False" IsTabStop="True" IsTextSearchEnabled="True" IsReadOnly="True">
+            
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Image" Width="120" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding Image}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Width="150" Header="Developer" Binding="{Binding Developer}" />
+                <DataGridTextColumn Width="200" Header="Description" Binding="{Binding Description}" />
+                <DataGridTextColumn Width="90" Header="Size" Binding="{Binding Size}" />
+                <DataGridTextColumn Width="150" Header="PurchaseDate" Binding="{Binding PurchaseDate}" />
+                <DataGridTextColumn Width="150" Header="Organization" Binding="{Binding Organization}" />
+                <DataGridTextColumn Width="90" Header="Version" Binding="{Binding Version}" />
+                <DataGridTextColumn Width="200" Header="VersionDetails" Binding="{Binding VersionDetails}" />
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+
+    </Grid>
+</Window>
